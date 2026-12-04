@@ -436,15 +436,14 @@ h1{margin:2px 0 6px}
 <!--LINK-MAPPA--><a href="https://federicovolpe.github.io/do188-slide/Mappa/containers-mappa-lezione2.html#s=bld-cf" target="_top" title="Vai alla sezione di questa slide nella mappa del corso" style="position:fixed;right:0;bottom:0;z-index:2147483647;padding:7px 14px 7px 12px;background:rgba(15,23,42,.88);color:#fff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;border-top-left-radius:10px;border-top:1px solid #38bdf8;border-left:1px solid #38bdf8">🗺 Mappa del corso ›</a><!--/LINK-MAPPA-->
 
 
+
 <!--cmdpanel--><style>/* pannello laterale «comandi» */
-.stage{display:flex;justify-content:center;align-items:stretch;gap:8px}
-.stage svg{flex:0 1 auto;margin:0;width:min(calc(100% - 236px),max(560px,calc((100vh - 255px) * 1.852)))}
+.stage{display:flex;justify-content:flex-start;align-items:stretch;gap:8px}
+.stage svg{flex:0 1 auto;margin:0 auto;width:min(calc(100% - 236px),max(560px,calc((100vh - 255px) * 1.852)))}
 #cmdp{flex:none;width:228px;position:relative;min-height:0}
 #cmdp .in{position:absolute;inset:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#15181D;overflow:hidden}
 #cmdp .hd{flex:none;padding:8px 10px 6px;border-bottom:1px solid var(--line);font-size:13px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:space-between}
 #cmdp .hd .n{font-family:var(--mono);color:var(--fg2);letter-spacing:0}
-#cmdp .lg{flex:none;display:flex;gap:10px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--grey)}
-#cmdp .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px;background:var(--c)}
 #cmdp .ls{flex:1;overflow-y:auto;padding:8px 8px 12px;scrollbar-width:thin;scrollbar-color:#3A3D42 transparent}
 #cmdp .gp{margin:10px 2px 5px;font-size:11px;color:var(--grey);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
 #cmdp .gp:first-child{margin-top:2px}
@@ -460,8 +459,7 @@ h1{margin:2px 0 6px}
   .stage{flex-direction:column}
   .stage svg{width:100%}
   #cmdp{width:auto;height:112px}
-  #cmdp .lg{display:none}
-  #cmdp .ls{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+    #cmdp .ls{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
   .ci{margin:0}
   #cmdp .gp{flex-basis:100%;margin:2px}
 }
@@ -475,7 +473,6 @@ var COL={podman:'#4DA3FF','podman-compose':'#A78BFA',skopeo:'#F2A33A',oc:'#FF5C5
 function col(n){var t=n.split(' ')[0];if(t==='podman'&&n.indexOf('podman compose')===0)t='podman-compose';return COL[t]||COL._;}
 var aside=document.createElement('aside');aside.id='cmdp';aside.setAttribute('aria-label','Comandi visti finora');
 aside.innerHTML='<div class="in"><div class="hd"><span>comandi</span><span class="n" id="cmdn">0</span></div>'+
- '<div class="lg"><span><i style="--c:'+COL.podman+'"></i>podman</span><span><i style="--c:'+COL['podman-compose']+'"></i>compose</span><span><i style="--c:'+COL.skopeo+'"></i>skopeo</span><span><i style="--c:'+COL.oc+'"></i>oc</span><span><i style="--c:'+COL._+'"></i>altri</span></div>'+
  '<div class="ls" id="cmdls"></div></div>';
 stage.appendChild(aside);
 var ls=document.getElementById('cmdls'),cnt=document.getElementById('cmdn');
