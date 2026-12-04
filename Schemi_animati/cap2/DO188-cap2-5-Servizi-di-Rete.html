@@ -414,4 +414,142 @@ h1{margin:2px 0 6px}
  new MutationObserver(upd).observe(snum, {childList: true, characterData: true, subtree: true});
  upd();
 }catch(e){}})();</script>
-<!--LINK-MAPPA--><a href="https://federicovolpe.github.io/do188-slide/Mappa/containers-mappa-lezione1.html#s=net-fwd" target="_top" title="Vai alla sezione di questa slide nella mappa del corso" style="position:fixed;right:0;bottom:0;z-index:2147483647;padding:7px 14px 7px 12px;background:rgba(15,23,42,.88);color:#fff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;border-top-left-radius:10px;border-top:1px solid #38bdf8;border-left:1px solid #38bdf8">🗺 Mappa del corso ›</a><!--/LINK-MAPPA--></body></html>
+<!--LINK-MAPPA--><a href="https://federicovolpe.github.io/do188-slide/Mappa/containers-mappa-lezione1.html#s=net-fwd" target="_top" title="Vai alla sezione di questa slide nella mappa del corso" style="position:fixed;right:0;bottom:0;z-index:2147483647;padding:7px 14px 7px 12px;background:rgba(15,23,42,.88);color:#fff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;border-top-left-radius:10px;border-top:1px solid #38bdf8;border-left:1px solid #38bdf8">🗺 Mappa del corso ›</a><!--/LINK-MAPPA-->
+
+
+<!--cmdpanel--><style>/* pannello laterale «comandi» */
+.stage{display:flex;justify-content:center;align-items:stretch;gap:8px}
+.stage svg{flex:0 1 auto;margin:0;width:min(calc(100% - 236px),max(560px,calc((100vh - 255px) * 1.852)))}
+#cmdp{flex:none;width:228px;position:relative;min-height:0}
+#cmdp .in{position:absolute;inset:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#15181D;overflow:hidden}
+#cmdp .hd{flex:none;padding:8px 10px 6px;border-bottom:1px solid var(--line);font-size:13px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+#cmdp .hd .n{font-family:var(--mono);color:var(--fg2);letter-spacing:0}
+#cmdp .lg{flex:none;display:flex;gap:10px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--grey)}
+#cmdp .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px;background:var(--c)}
+#cmdp .ls{flex:1;overflow-y:auto;padding:8px 8px 12px;scrollbar-width:thin;scrollbar-color:#3A3D42 transparent}
+#cmdp .gp{margin:10px 2px 5px;font-size:11px;color:var(--grey);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+#cmdp .gp:first-child{margin-top:2px}
+#cmdp .gp:after{content:"";flex:1;height:1px;background:var(--line)}
+.ci{display:block;margin:0 0 5px;padding:5px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#15181D);
+  font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease,transform .35s ease}
+.ci.hid{visibility:hidden}
+.ci.out{opacity:0;transform:translateX(14px)}
+.ci.nw{animation:cmdglow 1.6s ease-out 1}
+@keyframes cmdglow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 80%,transparent)}30%{box-shadow:0 0 14px 3px color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:none}}
+.ci.cmdfly{display:block;position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0!important;will-change:transform}
+@media (max-width:820px){
+  .stage{flex-direction:column}
+  .stage svg{width:100%}
+  #cmdp{width:auto;height:112px}
+  #cmdp .lg{display:none}
+  #cmdp .ls{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+  .ci{margin:0}
+  #cmdp .gp{flex-basis:100%;margin:2px}
+}
+@media (prefers-reduced-motion: reduce){.ci,.ci.nw{transition:none!important;animation:none!important}}
+</style><script>(function(){
+"use strict";
+var D={"prev": [{"g": "1.1", "c": ["podman run", "podman rm"]}, {"g": "1.3", "c": ["oc apply", "oc scale", "oc autoscale", "oc rollout", "oc get"]}, {"g": "2.1", "c": ["podman pull", "podman images", "podman ps", "podman stop", "podman logs"]}, {"g": "2.3", "c": ["podman network", "curl"]}], "n": 7, "scenes": {"2": ["curl"], "5": ["podman port"], "6": ["podman inspect"]}};
+var stage=document.querySelector('.stage'); if(!stage) return;
+var svg=stage.querySelector('svg'); if(!svg||document.getElementById('cmdp')) return;
+var COL={podman:'#4DA3FF','podman-compose':'#A78BFA',skopeo:'#F2A33A',oc:'#FF5C5C',_:'#A9AEB5'};
+function col(n){var t=n.split(' ')[0];if(t==='podman'&&n.indexOf('podman compose')===0)t='podman-compose';return COL[t]||COL._;}
+var aside=document.createElement('aside');aside.id='cmdp';aside.setAttribute('aria-label','Comandi visti finora');
+aside.innerHTML='<div class="in"><div class="hd"><span>comandi</span><span class="n" id="cmdn">0</span></div>'+
+ '<div class="lg"><span><i style="--c:'+COL.podman+'"></i>podman</span><span><i style="--c:'+COL['podman-compose']+'"></i>compose</span><span><i style="--c:'+COL.skopeo+'"></i>skopeo</span><span><i style="--c:'+COL.oc+'"></i>oc</span><span><i style="--c:'+COL._+'"></i>altri</span></div>'+
+ '<div class="ls" id="cmdls"></div></div>';
+stage.appendChild(aside);
+var ls=document.getElementById('cmdls'),cnt=document.getElementById('cmdn');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// stato: elenco di gruppi [{g:etichetta,c:[nomi]}] per un certo punto dello schema
+function stateFor(sc,fin){
+  var seen={},out=[];
+  function add(g,names){var c=[];names.forEach(function(n){if(!seen[n]){seen[n]=1;c.push(n);}});if(c.length)out.push({g:g,c:c});}
+  D.prev.forEach(function(p){add(p.g,p.c);});
+  var cur=[];
+  for(var i=1;i<=D.n;i++){ if(i<sc||(fin&&i===sc)) (D.scenes[i]||[]).forEach(function(n){cur.push(n);}); }
+  add('questo schema',cur);
+  return out;
+}
+function flat(st){var a=[];st.forEach(function(g){g.c.forEach(function(n){a.push(n);});});return a;}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function item(n){var e=document.createElement('span');e.className='ci';e.dataset.n=n;e.style.setProperty('--c',col(n));e.textContent=n;e.title=n;return e;}
+function renderAll(st){
+  ls.innerHTML='';var k=0;
+  st.forEach(function(g){var h=document.createElement('div');h.className='gp';h.textContent=g.g;ls.appendChild(h);g.c.forEach(function(n){ls.appendChild(item(n));k++;});});
+  cnt.textContent=k;
+}
+function group(g){var els=ls.querySelectorAll('.gp'),r=null;for(var i=0;i<els.length;i++)if(els[i].textContent===g)r=els[i];
+  if(!r){r=document.createElement('div');r.className='gp';r.textContent=g;ls.appendChild(r);}return r;}
+function lastOf(g){var h=group(g),e=h;while(e.nextElementSibling&&!e.nextElementSibling.classList.contains('gp'))e=e.nextElementSibling;return e;}
+
+// posizioni (frazioni dello svg) dei comandi della scena corrente, misurate prima di lasciarla
+var cache={};
+function curScene(){var s=svg.querySelector('.scene.cur');return s?+s.getAttribute('data-scene'):0;}
+function rx(n){var p=n.split(' ').map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');});return new RegExp(p.join('\\s+(?:-{1,2}[\\w=.:/-]+\\s+)*'));}
+function measure(){
+  var sc=curScene(),el=svg.querySelector('.scene.cur');if(!el)return;
+  var sr=svg.getBoundingClientRect();if(!sr.width)return;
+  var m=cache[sc]=cache[sc]||{};
+  (D.scenes[sc]||[]).forEach(function(n){
+    var re=rx(n),txt=el.querySelectorAll('text');
+    for(var i=0;i<txt.length;i++){
+      if(re.test((txt[i].textContent||'').replace(/\s+/g,' '))){
+        var r=txt[i].getBoundingClientRect();if(!r.width)continue;
+        m[n]={x:(r.left+r.width/2-sr.left)/sr.width,y:(r.top+r.height/2-sr.top)/sr.height};return;
+      }
+    }
+  });
+}
+function fly(n,from,to,delay,done){
+  if(reduce||!el_ok()){done();return;}
+  var c=item(n);c.className='ci cmdfly';c.style.setProperty('--c',col(n));document.body.appendChild(c);
+  c.style.width=to.width+"px";var w=to.width,h=c.offsetHeight;
+  var x0=from.x-w/2,y0=from.y-h/2,x1=to.left,y1=to.top;
+  var a=c.animate([
+    {transform:'translate('+x0+'px,'+y0+'px) scale(1.25)',opacity:0,offset:0},
+    {transform:'translate('+x0+'px,'+y0+'px) scale(1.25)',opacity:1,offset:.18},
+    {transform:'translate('+x1+'px,'+y1+'px) scale(1)',opacity:1,offset:1}
+  ],{duration:1100,delay:delay,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});
+  a.onfinish=function(){c.remove();done();};
+}
+function el_ok(){return !!(Element.prototype.animate);}
+
+var shown=[],lastSc=0,lastFin=false;
+function apply(){
+  var sc=curScene();if(!sc)return;
+  var steps=document.querySelectorAll('#steps i'),fin=false;
+  if(sc===D.n&&steps.length){fin=steps[steps.length-1].classList.contains('cur');}
+  if(sc===lastSc&&fin===lastFin)return;
+  var st=stateFor(sc,fin),want=flat(st),adds=want.filter(function(n){return shown.indexOf(n)<0;}),dels=shown.filter(function(n){return want.indexOf(n)<0;});
+  var adv=(sc===lastSc+1&&lastSc>0)||(sc===lastSc&&fin&&!lastFin);
+  var prevSc=lastSc;lastSc=sc;lastFin=fin;
+  if(!adds.length&&!dels.length){shown=want;return;}
+  if(!adv){renderAll(st);shown=want;return;}
+  // rimozioni (si torna indietro): dissolvenza
+  dels.forEach(function(n){var e=ls.querySelector('.ci[data-n="'+n.replace(/"/g,'\\"')+'"]');if(e){e.classList.add('out');setTimeout(function(){e.remove();},380);}});
+  var sr=svg.getBoundingClientRect(),pc=cache[prevSc]||{},k=0;
+  st.forEach(function(g){g.c.forEach(function(n){
+    if(adds.indexOf(n)<0)return;
+    var after=lastOf(g.g),e=item(n);e.classList.add('hid');after.parentNode.insertBefore(e,after.nextSibling);
+    var o=pc[n],from=o?{x:sr.left+o.x*sr.width,y:sr.top+o.y*sr.height}:{x:sr.left+sr.width/2,y:sr.top+sr.height/2};
+    ls.scrollTop=ls.scrollHeight;
+    var d=k++*140;
+    var to=e.getBoundingClientRect();
+    fly(n,from,to,d,function(){e.classList.remove('hid');e.classList.add('nw');});
+  });});
+  shown=want;cnt.textContent=want.length;
+}
+var tm=null;
+function later(){apply();clearTimeout(tm);tm=setTimeout(measure,950);}
+new MutationObserver(later).observe(svg,{subtree:true,attributes:true,attributeFilter:['class']});
+var st0=document.querySelector('#steps');if(st0)new MutationObserver(later).observe(st0,{subtree:true,attributes:true,attributeFilter:['class']});
+['click','keydown'].forEach(function(t){document.addEventListener(t,measure,true);});
+window.addEventListener('resize',function(){measure();});
+var sc0=curScene()||1,fin0=false;
+lastSc=sc0;lastFin=fin0;var st=stateFor(sc0,false);shown=flat(st);renderAll(st);
+setTimeout(measure,600);
+})();
+</script><!--/cmdpanel-->
+</body></html>
