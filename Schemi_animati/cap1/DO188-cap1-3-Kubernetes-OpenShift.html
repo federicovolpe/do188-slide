@@ -1052,4 +1052,20 @@ setTimeout(measure,600);
   if (document.readyState === "complete") setTimeout(init, 0); else window.addEventListener("load", function(){ setTimeout(init, 0); });
 })();
 </script>
+<script>
+/* scene 3D: i gruppi con lo stesso riquadro vengono fusi in un'unica scena 3D (così le lastre si coprono nel modo giusto) e la rotazione resta sincronizzata */
+(function(){var svg=document.getElementById("svg");if(!svg)return;var items=[];
+Array.prototype.forEach.call(svg.querySelectorAll(".scene"),function(sc){var by={};
+Array.prototype.forEach.call(sc.querySelectorAll(":scope > g.st, :scope > g > g.st"),function(g){var fo=g.querySelector(":scope > foreignObject");if(!fo)return;
+var key=["x","y","width","height"].map(function(a){return fo.getAttribute(a)}).join(",");
+if(!by[key]){by[key]={g:g,o:fo.querySelector(".o")};}
+else{var t=by[key],o=fo.querySelector(".o");Array.prototype.slice.call(o.children).forEach(function(b){t.o.appendChild(b);items.push({b:b,g:g});});fo.parentNode.removeChild(fo);}});
+Object.keys(by).forEach(function(k){var t=by[k];/* i blocchi originali del gruppo principale restano gestiti dal gruppo */});});
+if(!items.length&&!window.MutationObserver)return;
+function sync(){document.getAnimations().forEach(function(a){if(a.animationName==="x3spin")a.startTime=0;});
+items.forEach(function(it){var on=it.g.classList.contains("on");it.b.style.transition="opacity .5s "+(on?(parseFloat(it.g.getAttribute("data-delay"))||0):0)+"s";it.b.style.opacity=on?1:0;});}
+var pend=false;function q(){if(!pend){pend=true;setTimeout(function(){pend=false;sync();},0);}}
+new MutationObserver(q).observe(svg,{attributes:true,attributeFilter:["class"],subtree:true});sync();setTimeout(sync,300);
+})();
+</script>
 </body></html>
