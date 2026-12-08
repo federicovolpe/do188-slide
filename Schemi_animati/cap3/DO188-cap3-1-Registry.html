@@ -452,7 +452,7 @@ h1{margin:2px 0 6px}
 @media (prefers-reduced-motion: reduce){.ci,.ci.nw{transition:none!important;animation:none!important}}
 </style><script>(function(){
 "use strict";
-var D={"prev": [{"g": "1.1", "c": ["podman run", "podman rm"]}, {"g": "2.1", "c": ["podman pull", "podman images", "podman ps", "podman stop", "podman logs"]}, {"g": "2.3", "c": ["podman network"]}, {"g": "2.5", "c": ["podman port", "podman inspect"]}, {"g": "2.7", "c": ["podman exec", "podman cp", "podman restart"]}, {"g": "2.9", "c": ["podman kill"]}], "n": 7, "scenes": {"1": [], "2": ["podman pull", "podman push"], "3": ["podman login"], "5": ["skopeo inspect"], "6": ["skopeo copy"]}};
+var D={"prev": [{"g": "1.1", "c": ["podman run", "podman rm"]}, {"g": "2.1", "c": ["podman pull", "podman images", "podman ps", "podman stop", "podman logs"]}, {"g": "2.3", "c": ["podman network create", "podman network ls", "podman network inspect", "podman network connect", "podman network rm", "podman network prune"]}, {"g": "2.5", "c": ["podman port", "podman inspect"]}, {"g": "2.7", "c": ["podman exec", "podman cp", "podman restart"]}, {"g": "2.9", "c": ["podman kill"]}], "n": 7, "scenes": {"1": [], "2": ["podman pull", "podman push"], "3": ["podman login"], "5": ["skopeo inspect"], "6": ["skopeo copy"]}};
 var stage=document.querySelector('.stage'); if(!stage) return;
 var svg=stage.querySelector('svg'); if(!svg||document.getElementById('cmdp')) return;
 var COL={podman:'#4DA3FF','podman-compose':'#A78BFA',skopeo:'#F2A33A',oc:'#FF5C5C',_:'#A9AEB5'};
