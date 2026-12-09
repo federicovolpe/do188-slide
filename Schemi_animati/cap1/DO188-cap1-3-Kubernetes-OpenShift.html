@@ -432,7 +432,7 @@ h1{margin:2px 0 6px}
 }catch(e){}})();</script>
 <script>/*scena13-1-js*/(function(){try{
  var svg = document.getElementById("svg"); if (!svg) return;
- var scene = svg.querySelector('.scene[data-scene="1"]'), dev = scene && scene.querySelector("#dev");
+ var scene = svg.querySelector('.scene[data-scene="2"]'), dev = scene && scene.querySelector("#dev");
  if (!dev) return;
  var NS = "http://www.w3.org/2000/svg";
  function E(t, at, par){ var e = document.createElementNS(NS, t); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
@@ -531,7 +531,7 @@ h1{margin:2px 0 6px}
 }catch(e){}})();</script>
 <script>/*scena13-345-js*/(function(){try{
  var svg = document.getElementById("svg"); if (!svg) return;
- var sc3 = svg.querySelector('.scene[data-scene="3"]'), sc4 = svg.querySelector('.scene[data-scene="4"]');
+ var sc3 = svg.querySelector('.scene[data-scene="4"]'), sc4 = svg.querySelector('.scene[data-scene="5"]');
  if (!sc3 || !sc4 || !sc3.querySelector("#sc3dyn")) return;
  function $(id){ return svg.querySelector("#" + id); }
  var T = [], mode = 0, scn = 0;
@@ -599,7 +599,7 @@ h1{margin:2px 0 6px}
  }
  // ---------- regia
  function cur(){
-  var sn = parseInt(document.getElementById("snum").textContent, 10) || 0;
+  var sn = (parseInt(document.getElementById("snum").textContent, 10) || 0) - 1;
   var it = document.querySelectorAll("#steps i"), k = -1;
   Array.prototype.forEach.call(it, function(e, j){ if (e.classList.contains("cur")) k = j; });
   return {sn: sn, st: k + 1};
@@ -624,7 +624,7 @@ h1{margin:2px 0 6px}
 }catch(e){}})();</script>
 <script>/*scena13-6-js*/(function(){try{
  var svg = document.getElementById("svg"); if (!svg) return;
- var scene = svg.querySelector('.scene[data-scene="6"]'); if (!scene || !scene.querySelector("#sc6dyn")) return;
+ var scene = svg.querySelector('.scene[data-scene="7"]'); if (!scene || !scene.querySelector("#sc6dyn")) return;
  function $(id){ return svg.querySelector("#" + id); }
  var NS = "http://www.w3.org/2000/svg";
  var arrows = Array.prototype.filter.call(scene.querySelectorAll(".ar"), function(g){ var p = g.querySelector("path.ln"); return p && /^M564/.test(p.getAttribute("d")); });
@@ -669,7 +669,7 @@ h1{margin:2px 0 6px}
   }, 2800);
  }
  function cur(){
-  var sn = parseInt(document.getElementById("snum").textContent, 10) || 0, k = -1;
+  var sn = (parseInt(document.getElementById("snum").textContent, 10) || 0) - 1, k = -1;
   Array.prototype.forEach.call(document.querySelectorAll("#steps i"), function(e, j){ if (e.classList.contains("cur")) k = j; });
   return sn === 6 ? k + 1 : 0;
  }
@@ -735,7 +735,7 @@ h1{margin:2px 0 6px}
   }
  }
  function cur(){
-  var sn = parseInt(document.getElementById("snum").textContent, 10) || 0, k = -1;
+  var sn = (parseInt(document.getElementById("snum").textContent, 10) || 0) - 1, k = -1;
   Array.prototype.forEach.call(document.querySelectorAll("#steps i"), function(e, j){ if (e.classList.contains("cur")) k = j; });
   return (sn === 7 || sn === 8) ? sn * 10 + k + 1 : 0;
  }
@@ -752,7 +752,7 @@ h1{margin:2px 0 6px}
 }catch(e){}})();</script>
 <script>/*scena13-9-js*/(function(){try{
  var svg = document.getElementById("svg"); if (!svg) return;
- var scene = svg.querySelector('.scene[data-scene="9"]'); if (!scene || !scene.querySelector("#sc9dyn")) return;
+ var scene = svg.querySelector('.scene[data-scene="10"]'); if (!scene || !scene.querySelector("#sc9dyn")) return;
  var NS = "http://www.w3.org/2000/svg", T = [], mode = 0, last = -1, packets = [];
  // pod: centro e carte di origine (ConfigMap, Secret) per ambiente
  var PODS = [], env = {t: {cm: [500, 177], se: [500, 233]}, p: {cm: [500, 323], se: [500, 379]}}, X = {t: 45, p: 655};
@@ -785,7 +785,7 @@ h1{margin:2px 0 6px}
   later(round, 3400 + Math.random() * 700);
  }
  function check(){
-  var sn = parseInt(document.getElementById("snum").textContent, 10) || 0, m = sn === 9 ? 1 : 0;
+  var sn = (parseInt(document.getElementById("snum").textContent, 10) || 0) - 1, m = sn === 9 ? 1 : 0;
   if (m === mode) return; mode = m; reset(); last = -1;
   if (m) later(round, 1500);
  }
